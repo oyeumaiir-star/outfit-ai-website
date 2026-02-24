@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outfit AI - Smart Style Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">👔</span>
+                <h1>Outfit AI</h1>
+            </div>
+            <p class="tagline">Upload your clothes, let AI create your perfect outfit</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="upload-container">
+                <!-- Shirts Upload -->
+                <div class="upload-box" id="shirt-upload">
+                    <input type="file" id="shirt-input" accept="image/*" multiple hidden>
+                    <div class="upload-content">
+                        <span class="upload-icon">👕</span>
+                        <h3>Upload Shirts</h3>
+                        <p>Drag & drop or click to browse</p>
+                        <span class="file-types">JPG, PNG up to 5MB</span>
+                    </div>
+                </div>
+
+                <!-- Pants Upload -->
+                <div class="upload-box" id="pants-upload">
+                    <input type="file" id="pants-input" accept="image/*" multiple hidden>
+                    <div class="upload-content">
+                        <span class="upload-icon">👖</span>
+                        <h3>Upload Pants</h3>
+                        <p>Drag & drop or click to browse</p>
+                        <span class="file-types">JPG, PNG up to 5MB</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wardrobe Display -->
+        <section class="wardrobe-section">
+            <div class="wardrobe-container">
+                <!-- Shirts Gallery -->
+                <div class="wardrobe-column">
+                    <h2>Your Shirts <span class="count" id="shirt-count">0</span></h2>
+                    <div class="gallery" id="shirt-gallery">
+                        <div class="empty-state" id="shirt-empty">
+                            <span>📷</span>
+                            <p>No shirts uploaded yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pants Gallery -->
+                <div class="wardrobe-column">
+                    <h2>Your Pants <span class="count" id="pants-count">0</span></h2>
+                    <div class="gallery" id="pants-gallery">
+                        <div class="empty-state" id="pants-empty">
+                            <span>📷</span>
+                            <p>No pants uploaded yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Generate Section -->
+        <section class="generate-section">
+            <button class="generate-btn" id="generate-btn" disabled>
+                <span class="btn-icon">✨</span>
+                <span class="btn-text">Generate Outfits with AI</span>
+            </button>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>AI is analyzing your style...</p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="results-section">
+            <h2>✨ Recommended Outfits</h2>
+            <div class="outfits-grid" id="outfits-grid">
+                <div class="empty-state" id="results-empty">
+                    <span>🎨</span>
+                    <p>Upload clothes and click generate to see outfits</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
